@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Hegarty&family=Bagel+Fat+One&family=Chicle&family=Dancing+Script:wght@400..700&family=Fascinate+Inline&family=Modak&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html">
+      <img src="img/arrow.png" alt="Logo" class="logo" />
+    </a>
+  </div>
+</header>
+
+  <div class="container">
+    <div data-aos="zoom-in" data-aos-delay="150" class="image-area">
+      <img src="img/capcin.jpg" alt="Foto Produk" class="product-img">
+    </div>
+
+    <div class="details">
+     
+    <div class="title-head">
+      <div data-aos="fade-left" data-aos-delay="300">
+        <h2>Capcin <span class="gold">( cekek )</span></h2>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="450" class="price">
+        <span id="harga"> Rp. 3.000</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div data-aos="fade-left" data-aos-delay="600" class="qty-control">
+        <button id="minus">-</button>
+        <span id="jumlah">1</span>
+        <button id="plus">+</button>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="option">
+        <p class="title-option">Pilih metode pengambilan:</p>
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="ambil" checked>
+          <span class="radio-mark"></span>
+          Ambil di tempat (Gratis Ongkir)
+        </label>
+
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="delivery">
+          <span class="radio-mark"></span>
+          Delivery
+        </label>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Ongkir : <span> Rp. <span id="ongkos">0</span></span>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Total Harga: <span> Rp. <span id="total">0</span></span>
+      </div>
+
+      <br />
+
+      <div data-aos="zoom-in" data-aos-delay="700">
+        <button class="buy-btn">Beli sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <button class="close-popup" id="closePopup">&times;</button>
+      <center><h2 class="title-popup">Promo gratis ongkir</h2></center>
+      <p>Pembelian di atas 3 akan mendapatkan <span>ongkir Rp. 500</span></p>
+       <p>Pembelian di atas 5 akan mendapatkan <span>gratis ongkir</span></p>
+      <center> <p class="peringatan">ONGKIR HANYA BERLAKU SAAT DELIVERY!</p></center>
+      <button class="close-btn" id="closeBtn">Mengerti</button>
+    </div>
+  </div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="js/aos.js"></script>
+
+<script>
+  const hargaProduk = 3000;
+  const jumlahEl = document.getElementById('jumlah');
+  const ongkos = document.getElementById('ongkos');
+  const totalEl = document.getElementById('total');
+  const radios = document.querySelectorAll('input[name="pengambilan"]');
+  const plusBtn = document.getElementById('plus');
+  const minusBtn = document.getElementById('minus');
+  const buyBtn = document.querySelector('.buy-btn');
+  const popup = document.getElementById('popup');
+  const closePopup = document.getElementById('closePopup');
+  const closeBtn = document.getElementById('closeBtn');
+
+  let jumlah = 1;
+  let metode = "ambil"; // default
+
+  function formatRupiah(angka) {
+    return Number(angka).toLocaleString('id-ID');
+  }
+
+  function hitungTotal() {
+    let subtotal = hargaProduk * jumlah;
+    let ongkir = 0;
+
+    if (metode === "delivery") {
+      if (jumlah === 1 || jumlah === 2) ongkir = 1000;
+      else if (jumlah >= 3 && jumlah <= 4) ongkir = 500;
+      else if (jumlah >= 5) ongkir = 0;
+    }
+
+    ongkos.textContent = formatRupiah(ongkir);
+    totalEl.textContent = formatRupiah(subtotal + ongkir);
+  }
+
+  plusBtn.addEventListener('click', () => {
+    jumlah++;
+    jumlahEl.textContent = jumlah;
+    hitungTotal();
+  });
+
+  minusBtn.addEventListener('click', () => {
+    if (jumlah > 1) {
+      jumlah--;
+      jumlahEl.textContent = jumlah;
+      hitungTotal();
+    }
+  });
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', e => {
+      metode = e.target.value;
+      hitungTotal();
+    });
+  });
+
+  // ==== Aksi saat klik tombol Buy ====
+  buyBtn.addEventListener('click', () => {
+    const nomorAdmin = "6282120283128";
+    const namaProduk = "Capcin ( cekek )";
+    const totalHarga = hargaProduk * jumlah + (metode === "delivery"
+      ? (jumlah <= 2 ? 1000 : jumlah <= 4 ? 500 : 0)
+      : 0);
+    
+    const pesan = `
+Halo kak, saya mau order
+Produk : *${namaProduk}*
+Total pesanan : *${jumlah}*
+Opsi pengambilan pesanan : *${metode === "delivery" ? "Delivery" : "Ambil di tempat"}*
+Total harga : *Rp. ${formatRupiah(totalHarga)}*
+
+> Dilarang merubah text di atas!
+    `;
+
+    const url = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+    window.open(url, "_blank");
+  });
+
+  hitungTotal();
+
+  function hidePopup() {
+    popup.style.display = 'none';
+  }
+
+  closePopup.addEventListener('click', hidePopup);
+  closeBtn.addEventListener('click', hidePopup);
+
+  // Tutup popup kalau klik di luar area popup
+  window.addEventListener('click', (e) => {
+    if (e.target === popup) hidePopup();
+  });
+
+  // Popup otomatis saat halaman dibuka
+  window.addEventListener('load', () => {
+    popup.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>

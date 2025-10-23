@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Popup Otomatis</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 200vh;
+    background: #f4f4f4;
+  }
+
+  /* Overlay popup */
+  .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex; /* langsung tampil */
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  /* Isi popup */
+  .popup-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    position: relative;
+    animation: zoomIn 0.4s ease;
+  }
+
+  /* Tombol close (X) */
+  .close-popup {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #333;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes zoomIn {
+    from {transform: scale(0.9); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+  }
+
+  h1 {
+    text-align: center;
+    margin-top: 100px;
+  }
+
+  .close-btn {
+    background: #0078ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Halaman Utama</h1>
+  <p style="text-align:center;">Popup ini muncul otomatis, tapi halaman utama tetap bisa dilihat di belakang.</p>
+
+  <!-- POPUP -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <button class="close-popup" id="closePopup">&times;</button>
+      <h2>Promo gratis ongkir</h2>
+      <p>Pembelian di atas 3 akan mendapatkan ongkir Rp. 500</p>
+       <p>Pembelian di atas 5 akan mendapatkan gratis ongkir</p>
+      <button class="close-btn" id="closeBtn">Tutup</button>
+    </div>
+  </div>
+
+<script>
+  const popup = document.getElementById('popup');
+  const closePopup = document.getElementById('closePopup');
+  const closeBtn = document.getElementById('closeBtn');
+
+  // Tutup popup
+  function hidePopup() {
+    popup.style.display = 'none';
+  }
+
+  closePopup.addEventListener('click', hidePopup);
+  closeBtn.addEventListener('click', hidePopup);
+
+  // Tutup popup kalau klik di luar area popup
+  window.addEventListener('click', (e) => {
+    if (e.target === popup) hidePopup();
+  });
+
+  // Popup otomatis saat halaman dibuka
+  window.addEventListener('load', () => {
+    popup.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>

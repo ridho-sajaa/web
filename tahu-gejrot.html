@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tahu Gejrot</title>
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Hegarty&family=Bagel+Fat+One&family=Chicle&family=Dancing+Script:wght@400..700&family=Fascinate+Inline&family=Modak&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <a href="index.html">
+      <img src="img/arrow.png" alt="Logo" class="logo" />
+    </a>
+  </div>
+</header>
+
+<div class="container">
+  <div data-aos="zoom-in" data-aos-delay="150" class="image-area">
+    <img src="img/tahu.jpg" alt="Tahu Gejrot" class="product-img">
+  </div>
+
+  <div class="details">
+
+    <div class="title-head">
+      <div data-aos="fade-left" data-aos-delay="300">
+        <h2>Tahu Gejrot</h2>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="450" class="price">
+        <span id="harga">Rp. 3.000 - 5.000</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div data-aos="fade-left" data-aos-delay="600" class="select-area">
+        <label for="porsi">Pilih porsi:</label>
+        <select id="porsi">
+          <option value="3000">Porsi Kecil (Rp 3.000)</option>
+          <option value="4000">Porsi Sedang (Rp 4.000)</option>
+          <option value="5000">Porsi Besar (Rp 5.000)</option>
+        </select>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="qty-control">
+        <button id="minus">-</button>
+        <span id="jumlah">1</span>
+        <button id="plus">+</button>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="option">
+        <p class="title-option">Pilih metode pengambilan:</p>
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="ambil" checked>
+          <span class="radio-mark"></span>
+          Ambil di tempat (Gratis Ongkir)
+        </label>
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="delivery">
+          <span class="radio-mark"></span>
+          Delivery
+        </label>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Ongkir : <span>Rp. <span id="ongkos">0</span></span>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Total Harga: <span>Rp. <span id="total">0</span></span>
+      </div>
+
+      <br />
+      <div data-aos="zoom-in" data-aos-delay="700">
+        <button class="buy-btn">Beli Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+ <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <button class="close-popup" id="closePopup">&times;</button>
+      <center><h2 class="title-popup">Promo gratis ongkir</h2></center>
+      <p>Pembelian di atas 3 akan mendapatkan <span>ongkir Rp. 500</span></p>
+       <p>Pembelian di atas 5 akan mendapatkan <span>gratis ongkir</span></p>
+      <center> <p class="peringatan">ONGKIR HANYA BERLAKU SAAT DELIVERY!</p></center>
+      <button class="close-btn" id="closeBtn">Mengerti</button>
+    </div>
+  </div>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script src="js/aos.js"></script>
+
+<script>
+  const jumlahEl = document.getElementById('jumlah');
+  const ongkos = document.getElementById('ongkos');
+  const totalEl = document.getElementById('total');
+  const radios = document.querySelectorAll('input[name="pengambilan"]');
+  const plusBtn = document.getElementById('plus');
+  const minusBtn = document.getElementById('minus');
+  const selectPorsi = document.getElementById('porsi');
+  const hargaSpan = document.getElementById('harga');
+  const buyBtn = document.querySelector('.buy-btn');
+    const popup = document.getElementById('popup');
+  const closePopup = document.getElementById('closePopup');
+  const closeBtn = document.getElementById('closeBtn');
+
+  let jumlah = 1;
+  let metode = "ambil";
+  let hargaProduk = parseInt(selectPorsi.value);
+
+  function formatRupiah(angka) {
+    return Number(angka).toLocaleString('id-ID');
+  }
+
+  function hitungTotal() {
+    let subtotal = hargaProduk * jumlah;
+    let ongkir = 0;
+
+    if (metode === "delivery") {
+      if (jumlah === 1 || jumlah === 2) ongkir = 1000;
+      else if (jumlah >= 3 && jumlah <= 4) ongkir = 500;
+      else if (jumlah >= 5) ongkir = 0;
+    }
+
+    ongkos.textContent = formatRupiah(ongkir);
+    totalEl.textContent = formatRupiah(subtotal + ongkir);
+  }
+
+  selectPorsi.addEventListener('change', (e) => {
+    hargaProduk = parseInt(e.target.value);
+    hargaSpan.textContent = "Rp. " + formatRupiah(hargaProduk);
+    hitungTotal();
+  });
+
+  plusBtn.addEventListener('click', () => {
+    jumlah++;
+    jumlahEl.textContent = jumlah;
+    hitungTotal();
+  });
+
+  minusBtn.addEventListener('click', () => {
+    if (jumlah > 1) {
+      jumlah--;
+      jumlahEl.textContent = jumlah;
+      hitungTotal();
+    }
+  });
+
+  radios.forEach(radio => {
+    radio.addEventListener('change', e => {
+      metode = e.target.value;
+      hitungTotal();
+    });
+  });
+
+  buyBtn.addEventListener('click', () => {
+    const nomorAdmin = "6282120283128";
+    const namaProduk = "Tahu Gejrot";
+    const totalHarga = hargaProduk * jumlah + (metode === "delivery"
+      ? (jumlah <= 2 ? 1000 : jumlah <= 4 ? 500 : 0)
+      : 0);
+    
+    const pesan = `
+Halo kak, saya mau order
+Produk : *${namaProduk}*
+Ukuran : *${selectPorsi.options[selectPorsi.selectedIndex].text}*
+Total pesanan : *${jumlah}*
+Opsi pengambilan pesanan : *${metode === "delivery" ? "Delivery" : "Ambil di tempat"}*
+Total harga : *Rp. ${formatRupiah(totalHarga)}*
+
+> Dilarang merubah text di atas!
+    `;
+
+    const url = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+    window.open(url, "_blank");
+  });
+
+  hitungTotal();
+   function hidePopup() {
+    popup.style.display = 'none';
+  }
+
+  closePopup.addEventListener('click', hidePopup);
+  closeBtn.addEventListener('click', hidePopup);
+
+  // Tutup popup kalau klik di luar area popup
+  window.addEventListener('click', (e) => {
+    if (e.target === popup) hidePopup();
+  });
+
+  // Popup otomatis saat halaman dibuka
+  window.addEventListener('load', () => {
+    popup.style.display = 'flex';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Kelompok</title>
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=New+Rocker&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+
+  <style>
+  :root {
+    --bg: #faf9f6;
+    --accent: #5b3a29;
+    --text: #333;
+    --radius: 16px;
+    --shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+    --text-created: "Rubik Wet Paint", system-ui;
+    --text-nama: "New Rocker", system-ui;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #FFE0B2;
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    text-align: center;
+    padding: 3rem 2rem; /* tambah ruang atas bawah */
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  h1 {
+    font-family: var(--text-created);
+    color: var(--accent);
+    font-size: 2.3rem;
+    margin-bottom: 2.5rem; /* tambah jarak bawah */
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+    letter-spacing: 1px;
+  }
+
+  /* Grid anggota */
+  .anggota-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2.5rem; /* lebih longgar antar kartu */
+    justify-items: center;
+  }
+
+  .anggota {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.2rem;
+    width: 100%;
+    max-width: 200px;
+    transition: 0.3s ease;
+  }
+
+  .anggota:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .box-foto {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem; /* jarak antara foto dan nama */
+  }
+
+  .anggota img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .anggota h3 {
+    font-family: var(--text-nama);
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin: 0;
+  }
+
+  /* Responsif tambahan */
+  @media (max-width: 600px) {
+    .container {
+      padding: 2rem 1rem;
+    }
+
+    .anggota-container {
+      gap: 1.5rem;
+    }
+
+    .anggota {
+      max-width: 160px;
+      padding: 0.8rem;
+    }
+
+    .anggota h3 {
+      font-size: 1rem;
+    }
+  }
+  @media (min-width: 1200px) {
+    .anggota-container { 
+    gap: 3rem;
+    }
+
+  }
+  </style>
+</head>
+<body>
+  <section class="container">
+    <h1>Created By</h1>
+
+    <div class="anggota-container">
+      <div class="anggota">
+        <div class="box-foto"><img src="img/capcin.jpg" alt="Fahri Febrian"></div>
+        <h3>Fahri Febrian</h3>
+      </div>
+
+      <div class="anggota">
+        <div class="box-foto"><img src="img/capcin.jpg" alt="Mochammad Satria Alfahryzq"></div>
+        <h3>Mochammad Satria Alfahryzq</h3>
+      </div>
+
+      <div class="anggota">
+        <div class="box-foto"><img src="img/capcin.jpg" alt="Muhamad Aliyudin"></div>
+        <h3>Muhamad Aliyudin</h3>
+      </div>
+
+      <div class="anggota">
+        <div class="box-foto"><img src="img/capcin.jpg" alt="Ridho Shilalahi"></div>
+        <h3>Ridho Shilalahi</h3>
+      </div>
+
+      <div class="anggota">
+        <div class="box-foto"><img src="img/capcin.jpg" alt="Romansyah"></div>
+        <h3>Romansyah</h3>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

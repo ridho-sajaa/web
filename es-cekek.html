@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Es Cekek</title>
+
+  <!-- Font & Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Hegarty&family=Bagel+Fat+One&family=Chicle&family=Dancing+Script:wght@400..700&family=Fascinate+Inline&family=Modak&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  <link rel="stylesheet" href="css/products.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html">
+        <img src="img/arrow.png" alt="Back" />
+      </a>
+    </div>
+  </header>
+
+  <!-- Kontainer Produk -->
+  <div class="container">
+    <div class="image-area" data-aos="zoom-in">
+      <img src="img/teajus.jpg" alt="Es Cekek" class="product-img">
+    </div>
+
+    <div class="details">
+      <h2 class="product-title">Es Cekek </h2>
+      <p class="price"><span class="harga">Rp. 5.000</span></p>
+
+     <div class="footer">
+      <div class="select-area">
+        <label for="varian">Pilih varian rasa:</label>
+        <select id="varian">
+          <option value="Teajus">Teajus</option>
+          <option value="Anggur">Anggur</option>
+          <option value="Sisri">Sisri</option>
+          <option value="Jeruk peras">Jeruk Peras</option>
+        </select>
+      </div>
+      <div data-aos="fade-left" data-aos-delay="700" class="qty-control">
+        <button id="minus">-</button>
+        <span id="jumlah">1</span>
+        <button id="plus">+</button>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="option">
+        <p class="title-option">Pilih metode pengambilan:</p>
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="ambil" checked>
+          <span class="radio-mark"></span>
+          Ambil di tempat (Gratis Ongkir)
+        </label>
+        <label class="custom-radio">
+          <input type="radio" name="pengambilan" value="delivery">
+          <span class="radio-mark"></span>
+          Delivery
+        </label>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Ongkir : <span>Rp. <span id="ongkos">0</span></span>
+      </div>
+
+      <div data-aos="fade-left" data-aos-delay="700" class="total">
+        Total Harga: <span>Rp. <span id="total">0</span></span>
+      </div>
+
+      <br />
+      <div data-aos="zoom-in" data-aos-delay="700">
+        <button class="buy-btn">Beli Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+<div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <button class="close-popup" id="closePopup">&times;</button>
+      <center><h2 class="title-popup">Promo gratis ongkir</h2></center>
+      <p>Pembelian di atas 5 akan mendapatkan <span>ongkir Rp. 500</span></p>
+       <p>Pembelian di atas 7 akan mendapatkan <span>gratis ongkir</span></p>
+      <center> <p class="peringatan">ONGKIR HANYA BERLAKU SAAT DELIVERY!</p></center>
+      <button class="close-btn" id="closeBtn">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    const varianSelect = document.getElementById("varian");
+    const varianTitle = document.getElementById("varian-title");
+    const jumlahEl = document.getElementById("jumlah");
+    const ongkosEl = document.getElementById("ongkos");
+    const totalEl = document.getElementById("total");
+    const radios = document.querySelectorAll('input[name="pengambilan"]');
+    const plusBtn = document.getElementById("plus");
+    const minusBtn = document.getElementById("minus");
+    const buyBtn = document.querySelector(".buy-btn");
+     const popup = document.getElementById('popup');
+  const closePopup = document.getElementById('closePopup');
+  const closeBtn = document.getElementById('closeBtn');
+
+    let hargaProduk = 1000;
+    let jumlah = 1;
+    let metode = "ambil";
+
+    function formatRupiah(angka) {
+      return Number(angka).toLocaleString("id-ID");
+    }
+
+    function hitungTotal() {
+      let subtotal = hargaProduk * jumlah;
+      let ongkir = 0;
+      if (metode === "delivery") {
+        if (jumlah <= 4) ongkir = 1000;
+        else if (jumlah <= 7) ongkir = 500;
+      }
+      ongkosEl.textContent = formatRupiah(ongkir);
+      totalEl.textContent = formatRupiah(subtotal + ongkir);
+    }
+
+    varianSelect.addEventListener("change", () => {
+      const rasa = varianSelect.value;
+      varianTitle.textContent = `(${rasa})`;
+    });
+
+    plusBtn.addEventListener("click", () => {
+      jumlah++;
+      jumlahEl.textContent = jumlah;
+      hitungTotal();
+    });
+
+    minusBtn.addEventListener("click", () => {
+      if (jumlah > 1) {
+        jumlah--;
+        jumlahEl.textContent = jumlah;
+        hitungTotal();
+      }
+    });
+
+    radios.forEach(radio => {
+      radio.addEventListener("change", e => {
+        metode = e.target.value;
+        hitungTotal();
+      });
+    });
+
+    buyBtn.addEventListener("click", () => {
+      const namaProduk = "Es Cekek";
+      const nomorAdmin = "6282120283128";
+      const rasa = varianSelect.value;
+      const totalHarga = hargaProduk * jumlah + (metode === "delivery" ? (jumlah <= 2 ? 1000 : jumlah <= 4 ? 500 : 0) : 0);
+      const pesan = `
+Halo kak, saya mau order
+Produk : *${namaProduk} (${rasa})*
+Total pesanan : *${jumlah}*
+Metode : *${metode === "delivery" ? "Delivery" : "Ambil di tempat"}*
+Total harga : *Rp. ${formatRupiah(totalHarga)}*
+> Dilarang mengubah text di atas!
+`;
+      window.open(`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`, "_blank");
+    });
+
+    hitungTotal();
+
+    function hidePopup() {
+    popup.style.display = 'none';
+  }
+
+  closePopup.addEventListener('click', hidePopup);
+  closeBtn.addEventListener('click', hidePopup);
+
+  // Tutup popup kalau klik di luar area popup
+  window.addEventListener('click', (e) => {
+    if (e.target === popup) hidePopup();
+  });
+
+  // Popup otomatis saat halaman dibuka
+  window.addEventListener('load', () => {
+    popup.style.display = 'flex';
+  });
+  </script>
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ <script src="js/aos.js"></script>
+</body>
+</html>
